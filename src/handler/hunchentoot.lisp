@@ -69,8 +69,9 @@
             (handle-response '(500 () ("Internal Server Error"))))))))
 
 (defmethod hunchentoot:process-connection :around ((acceptor clack-acceptor) socket)
-  (let ((flex:*substitution-char* #-(or abcl lispworks) #\Replacement_Character
+  (let ((flex:*substitution-char* #-(or abcl lispworks miser) #\Replacement_Character
                                   #+lispworks #\Replacement-Character
+                                  #+miser (code-char #xFFFD)
                                   #+abcl #\?)
         (*client-socket* socket))
     (call-next-method)))
